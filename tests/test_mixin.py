@@ -69,7 +69,7 @@ class TestMeta(BaseTestCase):
     def test_as_meta(self):
         expected = {
             "locale": "dummy_locale",
-            "image": "http://example.com{}".format(self.image_url),
+            "image": f"http://example.com{self.image_url}",
             "image_width": self.image_width,
             "image_height": self.image_height,
             "object_type": "Article",
@@ -107,7 +107,7 @@ class TestMeta(BaseTestCase):
             ],
             "schema": {
                 "@type": "Article",
-                "image": "http://example.com{}".format(self.image_url),
+                "image": f"http://example.com{self.image_url}",
                 "articleBody": "post text",
                 "articleSection": ["category 1", "category 2"],
                 "author": {
@@ -154,7 +154,7 @@ class TestMeta(BaseTestCase):
                         "description": "related post meta",
                         "expires": self.related_post.date_published_end.isoformat(),
                         "headline": "related post abstract",
-                        "image": "http://example.com{}".format(self.related_image_url),
+                        "image": f"http://example.com{self.related_image_url}",
                         "keywords": ["related post keyword1", "related post keyword 2"],
                         "mainEntityOfPage": {"@id": "http://example.com/related-title/", "@type": "WebPage"},
                         "name": "related title",
@@ -181,7 +181,7 @@ class TestMeta(BaseTestCase):
     def test_as_meta_with_request(self):
         # Server is different as it's taken directly from the request object
         media = {
-            "url": "https://testserver{}".format(self.image_url),
+            "url": f"https://testserver{self.image_url}",
             "width": self.image_width,
             "height": self.image_height,
             "alt": "a title",
@@ -189,7 +189,7 @@ class TestMeta(BaseTestCase):
         expected = {
             "locale": "dummy_locale",
             "image_object": media,
-            "image": "https://testserver{}".format(self.image_url),
+            "image": f"https://testserver{self.image_url}",
             "image_width": self.image_width,
             "image_height": self.image_height,
             "object_type": "Article",
@@ -225,7 +225,7 @@ class TestMeta(BaseTestCase):
             ],
             "schema": {
                 "@type": "Article",
-                "image": "http://example.com{}".format(self.image_url),
+                "image": f"http://example.com{self.image_url}",
                 "articleBody": "post text",
                 "articleSection": ["category 1", "category 2"],
                 "author": {
@@ -272,7 +272,7 @@ class TestMeta(BaseTestCase):
                         "description": "related post meta",
                         "expires": self.related_post.date_published_end.isoformat(),
                         "headline": "related post abstract",
-                        "image": "http://example.com{}".format(self.related_image_url),
+                        "image": f"http://example.com{self.related_image_url}",
                         "keywords": ["related post keyword1", "related post keyword 2"],
                         "mainEntityOfPage": {"@id": "http://example.com/related-title/", "@type": "WebPage"},
                         "name": "related title",
@@ -320,19 +320,11 @@ class TestMeta(BaseTestCase):
         self.assertContains(response, '<html  itemscope itemtype="https://schema.org/Article" >')
         self.assertNotContains(response, '    itemscope itemtype="https://schema.org/Article"')
         self.assertContains(response, 'article:published_time"')
-        self.assertContains(
-            response, '<meta name="twitter:image" content="http://example.com{}">'.format(self.image_url)
-        )
-        self.assertContains(
-            response, '<meta itemprop="description" content="{}">'.format(self.post.schemaorg_description)
-        )
-        self.assertContains(
-            response, '<meta name="twitter:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(
-            response, '<meta property="og:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(response, '<meta name="description" content="{}">'.format(self.post.meta_description))
+        self.assertContains(response, f'<meta name="twitter:image" content="http://example.com{self.image_url}">')
+        self.assertContains(response, f'<meta itemprop="description" content="{self.post.schemaorg_description}">')
+        self.assertContains(response, f'<meta name="twitter:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta property="og:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta name="description" content="{self.post.meta_description}">')
         self.assertContains(
             response, '<meta name="keywords" content="{}">'.format(", ".join(self.post.meta_keywords.split(",")))
         )
@@ -344,11 +336,11 @@ class TestMeta(BaseTestCase):
         self.assertContains(response, '<meta property="og:{}:width" content="{}">'.format("image", self.image_width))
         self.assertContains(
             response,
-            '<meta property="og:{}:url" content="{}'.format("image", "http://example.com{}".format(self.image_url)),
+            '<meta property="og:{}:url" content="{}'.format("image", f"http://example.com{self.image_url}"),
         )
         print(response.content)
         self.assertContains(
-            response, '<script type="application/ld+json">{}</script>'.format(self.post.as_meta().as_json_ld())
+            response, f'<script type="application/ld+json">{self.post.as_meta().as_json_ld()}</script>'
         )
 
     @override_settings(
@@ -363,14 +355,10 @@ class TestMeta(BaseTestCase):
         Test for issue #11
         """
         response = self.client.get("/mixin/title/")
-        self.assertContains(response, '<meta itemprop="description" content="{}">'.format(self.post.meta_description))
-        self.assertContains(
-            response, '<meta name="twitter:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(
-            response, '<meta property="og:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(response, '<meta name="description" content="{}">'.format(self.post.meta_description))
+        self.assertContains(response, f'<meta itemprop="description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta name="twitter:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta property="og:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta name="description" content="{self.post.meta_description}">')
         self.assertContains(
             response, '<meta name="keywords" content="{}">'.format(", ".join(self.post.meta_keywords.split(",")))
         )
@@ -388,26 +376,20 @@ class TestMeta(BaseTestCase):
         Test for issue #11
         """
         response = self.client.get("/mixin_image/title/")
-        self.assertContains(response, '<meta itemprop="description" content="{}">'.format(self.post.meta_description))
-        self.assertContains(
-            response, '<meta name="twitter:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(
-            response, '<meta property="og:description" content="{}">'.format(self.post.meta_description)
-        )
-        self.assertContains(response, '<meta name="description" content="{}">'.format(self.post.meta_description))
+        self.assertContains(response, f'<meta itemprop="description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta name="twitter:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta property="og:description" content="{self.post.meta_description}">')
+        self.assertContains(response, f'<meta name="description" content="{self.post.meta_description}">')
         self.assertContains(
             response, '<meta name="keywords" content="{}">'.format(", ".join(self.post.meta_keywords.split(",")))
         )
-        self.assertContains(
-            response, '<meta name="twitter:image" content="http://example.com{}">'.format(self.image_url)
-        )
+        self.assertContains(response, f'<meta name="twitter:image" content="http://example.com{self.image_url}">')
         self.assertContains(response, '<meta property="og:{}:alt" content="a title">'.format("image"))
         self.assertContains(response, '<meta property="og:{}:height" content="{}">'.format("image", self.image_height))
         self.assertContains(response, '<meta property="og:{}:width" content="{}">'.format("image", self.image_width))
         self.assertContains(
             response,
-            '<meta property="og:{}:url" content="{}'.format("image", "http://example.com{}".format(self.image_url)),
+            '<meta property="og:{}:url" content="{}'.format("image", f"http://example.com{self.image_url}"),
         )
 
     @override_settings(META_SITE_DOMAIN="example.com", META_USE_OG_PROPERTIES=True)
@@ -435,12 +417,8 @@ class TestMeta(BaseTestCase):
     def test_templatetag_no_og(self):
         response = self.client.get("/title/")
         self.assertFalse(response.rendered_content.find("og:description") > -1)
-        self.assertContains(
-            response, '<meta itemprop="description" content="{}">'.format(self.post.schemaorg_description)
-        )
-        self.assertContains(
-            response, '<meta name="twitter:description" content="{}">'.format(self.post.meta_description)
-        )
+        self.assertContains(response, f'<meta itemprop="description" content="{self.post.schemaorg_description}">')
+        self.assertContains(response, f'<meta name="twitter:description" content="{self.post.meta_description}">')
         self.assertContains(
             response, '<meta name="keywords" content="{}">'.format(", ".join(self.post.meta_keywords.split(",")))
         )
@@ -466,12 +444,12 @@ class TestMeta(BaseTestCase):
     @override_settings(META_USE_SITES=True, META_SITE_PROTOCOL="https")
     def test_image_protocol_https(self):
         meta = self.post.as_meta()
-        self.assertEqual("https://example.com{}".format(self.image_url), meta.image)
+        self.assertEqual(f"https://example.com{self.image_url}", meta.image)
 
     @override_settings(META_USE_SITES=True, META_SITE_PROTOCOL="http")
     def test_image_protocol_http(self):
         meta = self.post.as_meta()
-        self.assertEqual("http://example.com{}".format(self.image_url), meta.image)
+        self.assertEqual(f"http://example.com{self.image_url}", meta.image)
 
     def test_not_use_sites(self):
         with override_settings(META_USE_SITES=False):

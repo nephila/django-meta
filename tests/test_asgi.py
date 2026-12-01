@@ -24,9 +24,9 @@ minversion = pytest.mark.skipif(django.VERSION < (3, 1), reason="at least Django
 def get_post(title):
     post, __ = Post.objects.get_or_create(
         title=title,
-        og_title="og {title}".format(title=title),
-        twitter_title="twitter {title}".format(title=title),
-        schemaorg_title="schemaorg {title}".format(title=title),
+        og_title=f"og {title}",
+        twitter_title=f"twitter {title}",
+        schemaorg_title=f"schemaorg {title}",
         slug=slugify(title),
         abstract="post abstract",
         meta_description="post meta",

@@ -34,12 +34,12 @@ class OgPropTestCase(TestCase):
     def test_og_prop_secure_url(self):
         for content in ("image", "video", "audio"):
             self.assertEqual(
-                og_prop(content, "https://some/{}".format(content)),
+                og_prop(content, f"https://some/{content}"),
                 '<meta property="og:{0}" content="https://some/{0}">\n'
                 '<meta property="og:{0}:secure_url" content="https://some/{0}">'.format(content),
             )
             self.assertEqual(
-                og_prop(content, "http://some/{}".format(content)),
+                og_prop(content, f"http://some/{content}"),
                 '<meta property="og:{0}" content="http://some/{0}">'.format(content),
             )
         self.assertEqual(
