@@ -260,4 +260,4 @@ class ModelMeta(FullUrlMixin):
 
     @property
     def _local_key(self):
-        return "{}:{}:{}".format(self._meta.app_label, self._meta.model_name, self.pk)
+        return f"{self._meta.app_label}:{self._meta.model_name}:{self.pk}"

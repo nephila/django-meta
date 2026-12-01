@@ -113,7 +113,7 @@ def generic_prop(namespace, name, value):
     Generic property setter that allows to create custom namespaced meta
     e.g.: fb:profile_id.
     """
-    return custom_meta("property", "{}:{}".format(namespace, name), value)
+    return custom_meta("property", f"{namespace}:{name}", value)
 
 
 @register.simple_tag
@@ -131,7 +131,7 @@ def og_prop(name, value):
             name: value,
         }
     else:
-        data = {"{}:{}".format(name, key): val for key, val in value.items()}
+        data = {f"{name}:{key}": val for key, val in value.items()}
     data = OrderedDict(sorted(data.items()))
     content = [custom_meta("property", "og:%s" % key, val) for key, val in data.items()]
     return "\n".join(content)

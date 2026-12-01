@@ -35,7 +35,7 @@ Django
 Python
 ******
 
-Python 3.9 to 3.14
+Python 3.11 to 3.14
 
 *******************
 Supported Meta Tags
