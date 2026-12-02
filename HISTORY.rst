@@ -6,6 +6,27 @@ History
 
 .. towncrier release notes start
 
+2.5.2 (2026-12-02)
+==================
+
+Features
+--------
+
+- Drop python version less than 3.11 (#300)
+
+
+Bugfixes
+--------
+
+- Pin ruff version to 0.15.22 (#291)
+
+
+Deprecations and Removals
+-------------------------
+
+- Drop support for Python < 3.11 (#299)
+
+
 2.5.1 (2026-02-17)
 ==================
 
