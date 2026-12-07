@@ -15,15 +15,15 @@ repos:
       - id: check-merge-conflict
       - id: check-toml
   - repo: https://github.com/PyCQA/isort
-    rev: "9.0.2"
+    rev: "10.0.0b3"
     hooks:
       - id: isort
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 'v0.15.22'
+    rev: 'v0.17.6'
     hooks:
       - id: ruff
   - repo: https://github.com/econchick/interrogate
